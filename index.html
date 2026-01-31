@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Konjungsi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .soal {
+      font-size: 22px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .options button {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #f9f9f9;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .options button:hover {
+      background: #e6f0ff;
+    }
+    .result {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .next {
+      margin-top: 16px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Latihan Konjungsi</h1>
+    <div class="soal" id="soal">Konjungsi</div>
+    <div class="options" id="options"></div>
+    <div class="result" id="result"></div>
+    <button class="next" id="nextBtn" onclick="nextSoal()">Soal Berikutnya</button>
+  </div>  <script>
+    const soalData = [
+      // Intrakalimat
+      { kata: 'dan', jawaban: 'penambahan / penjumlahan' },
+      { kata: 'atau', jawaban: 'pemilihan' },
+      { kata: 'tetapi', jawaban: 'pertentangan' },
+      { kata: 'kemudian', jawaban: 'urutan / kelanjutan' },
+      { kata: 'jika', jawaban: 'syarat' },
+      { kata: 'walaupun', jawaban: 'konsesif / perlawanan' },
+      { kata: 'bahwa', jawaban: 'penjelasan / penerangan' },
+
+      // Antarkalimat
+      { kata: 'Oleh karena itu', jawaban: 'akibat' },
+      { kata: 'Namun', jawaban: 'pertentangan' },
+      { kata: 'Selain itu', jawaban: 'penambahan' },
+      { kata: 'Sebaliknya', jawaban: 'kebalikan' },
+      { kata: 'Bahkan', jawaban: 'penegasan / penguatan' },
+      { kata: 'Sebelum itu', jawaban: 'kejadian mendahului' }
+    ];
+
+    const opsi = [
+      'penambahan / penjumlahan',
+      'pemilihan',
+      'pertentangan',
+      'urutan / kelanjutan',
+      'hubungan waktu / syarat / akibat'
+    ];
+
+    let index = 0;
+    let current;
+
+    function shuffle(array) {
+      return array.sort(() => Math.random() - 0.5);
+    }
+
+    function tampilSoal() {
+      document.getElementById('result').textContent = '';
+      document.getElementById('nextBtn').style.display = 'none';
+
+      current = soalData[index];
+      document.getElementById('soal').textContent = current.kata;
+
+      const opsiAcak = shuffle([...opsi]);
+      const optionsDiv = document.getElementById('options');
+      optionsDiv.innerHTML = '';
+
+      opsiAcak.forEach(o => {
+        const btn = document.createElement('button');
+        btn.textContent = o;
+        btn.onclick = () => cekJawaban(o);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function cekJawaban(pilihan) {
+      const result = document.getElementById('result');
+      if (pilihan === current.jawaban) {
+        result.textContent = '✅ Benar!';
+        result.style.color = 'green';
+      } else {
+        result.textContent = '❌ Salah';
+        result.style.color = 'red';
+      }
+      document.getElementById('nextBtn').style.display = 'block';
+    }
+
+    function nextSoal() {
+      index = (index + 1) % soalData.length;
+      tampilSoal();
+    }
+
+    tampilSoal();
+  </script></body>
+</html>
